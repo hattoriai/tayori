@@ -122,6 +122,15 @@ export class TayoriNews extends HTMLElement {
     return (this.getAttribute("api") ?? this.getAttribute("src") ?? "/api/news").replace(/\/$/, "");
   }
 
+  /**
+   * Sets the `api` attribute. A framework that gives a custom element its
+   * props as properties (React 19, Vue, Lit) sets `api` this way; with no
+   * setter, the assignment threw in strict mode.
+   */
+  set api(value: string) {
+    this.setAttribute("api", value);
+  }
+
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void {
     if (name === "reader-token") {
       this.token = value && value.trim() !== "" ? value.trim() : null;
