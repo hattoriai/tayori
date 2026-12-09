@@ -31,6 +31,13 @@ and Tayori follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   defined, and the assignment threw: a page that rendered the element
   again after `tayori.js` loaded crashed.
 
+### Security
+
+- Phoenix LiveView 1.1.35 or 1.2.16 at least: they fix cross-site scripting
+  in `Phoenix.Component.dynamic_tag/1` through its tag name
+  ([CVE-2026-144442](https://osv.dev/vulnerability/EEF-CVE-2026-144442)),
+  which the entries' titles use.
+
 ## [0.4.0] - 2026-10-24
 
 ### Added
