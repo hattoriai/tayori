@@ -24,6 +24,13 @@ and Tayori follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Tayori.GitHub.read_body/2`, the readers of before, still work and are
   deprecated.
 
+### Fixed
+
+- `<tayori-news>` takes `api` as a property as well as an attribute. React
+  19 sets a custom element's props as properties once the element is
+  defined, and the assignment threw: a page that rendered the element
+  again after `tayori.js` loaded crashed.
+
 ## [0.4.0] - 2026-10-24
 
 ### Added
