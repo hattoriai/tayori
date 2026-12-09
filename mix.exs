@@ -1,7 +1,7 @@
 defmodule Tayori.MixProject do
   use Mix.Project
 
-  @version "0.4.0"
+  @version "0.5.0"
   @source_url "https://github.com/hattoriai/tayori"
 
   # TAYORI_OLDEST=1 resolves the oldest Phoenix and LiveView that Tayori
@@ -85,7 +85,10 @@ defmodule Tayori.MixProject do
       {:phoenix, if(@oldest, do: "~> 1.7.14", else: "~> 1.7.14 or ~> 1.8")},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.6", only: :dev},
-      {:phoenix_live_view, if(@oldest, do: "~> 1.1.0", else: "~> 1.1")},
+      # 1.1.35 and 1.2.16 fix dynamic_tag/1 (CVE-2026-144442), which the
+      # entries' titles use.
+      {:phoenix_live_view,
+       if(@oldest, do: "~> 1.1.35", else: "~> 1.1.35 or ~> 1.2 and >= 1.2.16")},
       {:postgrex, "~> 0.19", only: [:dev, :test]},
       # The drafts written with AI, with the key an admin gives: any
       # provider ReqLLM knows. Without it, the admin has no AI.
