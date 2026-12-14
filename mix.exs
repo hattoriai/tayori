@@ -1,7 +1,7 @@
 defmodule Tayori.MixProject do
   use Mix.Project
 
-  @version "0.5.0"
+  @version "0.5.1"
   @source_url "https://github.com/hattoriai/tayori"
 
   # TAYORI_OLDEST=1 resolves the oldest Phoenix and LiveView that Tayori
@@ -104,7 +104,7 @@ defmodule Tayori.MixProject do
       # The time zones of the development server's date picker.
       {:tz, "~> 0.28", only: [:dev, :test]},
       # The MCP server, Tayori.MCP, mounted in the app's own.
-      {:sake, "~> 0.6.1", optional: true},
+      {:sake, "~> 0.7.0", optional: true},
       # The app's vault in the tests: Tayori calls the vault it is given,
       # and does not depend on Strongbox.
       {:strongbox, "~> 0.1", only: :test}
