@@ -7,6 +7,15 @@ and Tayori follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## [0.5.1] - 2026-12-14
+
+### Changed
+
+- Tayori's MCP tools need [Sake](https://hex.pm/packages/sake) 0.7
+  (`~> 0.7.0`, before `~> 0.6.1`). Lotus 2.0 needs Sake 0.7, so an app
+  with both could not resolve its dependencies. Sake 0.7 changes no API
+  that Tayori uses.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added
